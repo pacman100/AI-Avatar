@@ -1,54 +1,64 @@
-# Work Experience
+# Work experience
 
-Below is an outline of my work experience.
+## Eternal | Applied Scientist III
+September 2026 to present | Full-time, on-site in Bengaluru, Karnataka, India
 
-## Applied Scientist II
-**Amazon Development Centre India Pvt. Ltd.** | 06/2024 - Present | Bengaluru, India
+- I curate training data, run supervised fine-tuning and design evaluation benchmarks using frontier open-weight models ranging from hundreds of billions to trillions of parameters.
+- I lead a team of three. Recently, I’ve focused on agentic AI, particularly multi-agent systems and recursive self-improvement (RSI) of the agent harness.
+- I lead literature reviews, system design and planning for new agent capabilities and benchmarks to evaluate them.
+- Separately, I work on decision models, parallel constrained decoding and semantic routers that take task complexity into account.
 
-*Search Relevance*
+## Amazon Development Centre India | Applied Scientist II, Core Search
+May 2024 to August 2026 | Bengaluru, India | Senior-level scope
 
-- Using the latest advances in Large language Models (LLMs) and Generative AI (GenAI) to improve Search Relevance.
-  - Leveraged Frontier LLMs and their world knowledge for synthetic data annotation to improve Search Relevance for Natural Language Queries.
-  - Achieved 9% increase in products in top positions that are top brands, highly rated and exactly relevant for the "best" intent queries, e.g., "best headphones for work".
+- I developed MulTE (Multi-Task Embeddings for Search Relevance using Small Language Models). I fine-tuned Qwen3 0.6B and 1.7B to handle relevance and purchase prediction in a single global model. Relevance ROC-AUC improved by 288 basis points and purchase recall by 700 basis points.
+- I created FAST (Fast, Adaptable, Scalable Training). We trained on about 2.15 trillion tokens with 300+ A100 GPUs across 40 machines, reaching 92.63% GPU utilization over roughly 353 hours of uninterrupted training.
+- I designed a RoBERTa semantic router that classifies query complexity so only selected queries invoke an LLM. It reduced the unexpected result rate by 245 basis points and had a multimillion-dollar revenue impact.
+- I built A* (ASTAR, Amazon Search Ticket Auto-Resolution), an AI agent that resolved over 800 seller tickets about missing search results and saved about 350 hours of on-call work. A* is a separate project from the RoBERTa query router. The A* workflow loads Markdown instructions and uses Claude Sonnet 4 via Bedrock with MCP tools, stopping on completion or at 100 iterations.
+- I used R3D to fine-tune a Qwen3 2B vision-language model to classify query-product matches as expected or unexpected. It achieved 0.9593 ROC-AUC and 78.6% F1. The model improved on previous models by 164 basis points.
+- I optimized vLLM on AWS G5 instances to produce 48 million annotations per day with that model. Replacing frontier-model labeling cut turnaround from weeks or months to days and saved tens to hundreds of thousands of dollars in recurring costs.
+- For Qwen3 0.6B models, I achieved 8 ms P95 latency at 1,400 TPS and 80% GPU utilization using torch.compile, FlashAttention, static caching and NVIDIA Triton Inference Server.
+- Using frontier LLMs for synthetic annotation increased the number of highly rated, relevant products near the top of results for “best” queries by 9%.
+- I mentored three Applied Scientist interns. One received a pre-placement offer.
 
-## ML Engineer
-**Hugging Face** | 04/2022 - 05-2024 | U.S. Remote
+## Hugging Face | ML Engineer, Open Source
+April 2022 to May 2024 | Remote, U.S.
 
-*Open Source team - Parameter-Efficient Fine-tuning (PEFT), Accelerate and Trainer API*
+I created and contributed to PEFT (Parameter-Efficient Fine-Tuning) to make large-model fine-tuning accessible on consumer hardware. As a core contributor to Accelerate and the Transformers Trainer API, I integrated DeepSpeed and PyTorch Fully Sharded Data Parallel (FSDP). I wrote about these tools, QLoRA, personal coding assistants and combining FSDP with QLoRA.
 
-- Creator and core contributor of open-source library Parameter-Efficient Fine-tuning (PEFT)
-  - ~1.43M monthly pip installs, 13K+ stargazers, ~150 contributors
-  - Used by 5.5K+ dependents, 20K+ models on the hub
-  - ~150 paper citations
+Adoption figures from June 2026:
+- PEFT had about 10.6 million monthly pip installs, 21,200+ stars, about 324 contributors, 36,000+ dependents, 252,000+ fine-tuned models on the Hub and roughly 1,100 paper citations.
+- Accelerate had 24 million+ monthly pip installs, 9,700+ stars, 400+ contributors and 111,000+ dependents.
 
-- Core contributor to Accelerate library and Transformers Trainer API
-  - Integrated Microsoft DeepSpeed, Meta's PyTorch FSDP & Megatron LM
-  - 7M+ monthly pip installs, 6K+ stargazers, 200+ Contributors
-  - Used by 27.6K+ dependents
+## Amazon Development Centre India | Applied Scientist II
+March 2022 to April 2022 | Bengaluru, India
 
-- Published multiple technical blogs on fine-tuning and PEFT approaches
+My research from this period included the multilingual semantic sourcing paper at WWW, BE3R at KDD and HISS at the SIGIR eCommerce workshop in 2022.
 
-## Applied Scientist
-**Amazon Development Centre India Pvt. Ltd.** | 04/2020 - 04/2022 | Bengaluru, India
+## Amazon Development Centre India | Applied Scientist, Sponsored Products
+April 2020 to March 2022 | Bengaluru, India
 
-*Sponsored Products - India Machine Learning Team*
+- My click prediction model for Indian browse pages lifted revenue by 7.21%, aCTR by 7.59%, conversions by 9.72% and return on ad spend by 5.57%.
+- I deployed two BERT relevance models on AWS SageMaker, handling about 200 jobs a week with roughly 200,000 samples each.
+- My BERT smartphone-accessory compatibility model increased revenue by about 4% and clicks by about 5%.
+- I published three research papers and one workshop paper at the internal Amazon Machine Learning Conference in 2021.
 
-- Implemented large scale Deep Learning model for Click Prediction with 7.21% revenue lift
-- Productionized 2 BERT-based Relevance models serving ~200 jobs/week
-- Fine-tuned BERT model for Smartphone-Accessory compatibility with ~4% revenue lift
-- Published papers at WWW'22, KDD'22, and SIGIReCom
+## Microsoft India (R&D) | Data & Applied Scientist, Bing Ads International
+March 2019 to April 2020 | Bengaluru, India
 
-## Data & Applied Scientist
-**Microsoft India (R&D) Pvt. Ltd.** | 03/2019 - 04/2020 | Bengaluru, India
+I deployed over 15 click prediction models in more than five countries, increasing revenue per mille by 2–12%. User behavior features improved ROC-AUC by about 3–10%.
 
-*Bing Ads International Team*
+## Microsoft | Associate Consultant
+July 2018 to February 2019 | Hyderabad, India
 
-- Implemented 15+ large scale ML models for Click Prediction across 5+ countries
-- Achieved Revenue Per Mille (RPM) gains of 2-12% across countries
-- Incorporated user behavior features resulting in AUC-ROC gains of 3-10%
+I led a four-person hackathon team building Know It Owl, a BERT question-answering chatbot and worked on a SharePoint Search Connector with a team of eight.
 
-## Associate Consultant
-**Microsoft Global Services Center (India) Pvt. Ltd.** | 07/2018 - 03/2019 | Hyderabad, India
+## IIT Mandi | Research Intern
+May to July 2017 | Mandi, Himachal Pradesh, India
 
-- Led team of 4 in Hackathon, building BERT-based Machine Reading Comprehension model
-- Collaborated on SharePoint Search Connector tool development
+I used CNNs, RNNs and linear SVMs for single-document extractive summarization and improved on previous results by 8–10% across the CNN and Daily Mail datasets. I used Python, TensorFlow and scikit-learn.
+
+## Indian Institute of Management Lucknow (IIM Lucknow) | Marketing Intern
+January to February 2017 | Remote, India
+
+I studied marketing management, worked through Harvard Business School cases and developed a marketing plan for an Android app.

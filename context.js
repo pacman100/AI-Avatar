@@ -1,23 +1,10 @@
-// context.js
-const files = ['about.md', 'career_experience.md', 'education.md', 'technical_skills.md', 'publications.md', 'projects.md'];
+import { PROFILE_FILES, TEXT } from './constants.js?v=61';
 
-async function fetchAndCombineFiles() {
-    let combinedContent = '';
-
-    await Promise.all(
-        files.map(file =>
-            fetch(`files/${file}`)
-                .then(response => {
-                    if (!response.ok) throw new Error(`Failed to fetch ${file}`);
-                    return response.text();
-                })
-                .then(content => {
-                    combinedContent += `${content}\n\n\n`;
-                })
-        )
-    );
-
-    return combinedContent.trim();
+export default async function loadProfile() {
+  const sections = await Promise.all(PROFILE_FILES.map(async name => {
+    const response = await fetch(`./files/${name}.md`, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(TEXT.profileError);
+    return response.text();
+  }));
+  return sections.join('\n\n');
 }
-
-export default fetchAndCombineFiles;

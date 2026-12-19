@@ -1,14 +1,10 @@
 # Education
 
-The details of my educational background and qualifications are given below.
+## Georgia Institute of Technology (Georgia Tech)
+I started my online Master of Science in Computer Science in July 2025 and expect to finish in July 2027. My areas of study are Machine Learning and Computational Perception and Robotics. The degree is in progress.
 
-## B.Tech in Computer Science and Engineering (Bachelor's Degree)
-**National Institute of Technology Goa (NIT Goa)** | 07/2014 - 05/2018
-- Graduated in 2018
-- CGPA: 9.07/10 (Amaong Top-5 in the batch)
+## National Institute of Technology Goa (NIT Goa)
+I earned my B.Tech in Computer Science and Engineering from July 2014 to May 2018 with a CGPA of 9.07/10.
 
-## Research Intern
-**Indian Institute of Technology Mandi (IIT Mandi)** | 05/2017 - 07/2017 | Mandi, Himachal Pradesh
-
-- Implemented Single Document Extractive Text Summarization
-- Achieved 8-10% performance improvement over state-of-the-art results
+## Earlier education
+I studied MPC at Narayana Junior College from 2012 to 2014. I studied science at The Manik Public School through 2012.
