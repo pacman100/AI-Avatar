@@ -1,5 +1,5 @@
 export const MODEL = {
-  id: 'Qwen3.5-2B-q4f16_1-MLC',
+  id: 'Qwen3.5-2B-q4f32_1-MLC',
   label: 'Qwen3.5 2B',
   runtime: 'https://esm.run/@mlc-ai/web-llm@0.2.89',
   reasoning: { enabled: false },
