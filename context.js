@@ -1,4 +1,4 @@
-import { PROFILE_FILES, TEXT } from './constants.js?v=61';
+import { PROFILE_FILES, TEXT } from './constants.js?v=91';
 
 export default async function loadProfile() {
   const sections = await Promise.all(PROFILE_FILES.map(async name => {

@@ -1,6 +1,6 @@
-import { PYTORCH_TALK, SITE_TOPICS, CAREER_OVERVIEW, COMMAND, EVENT, GREETING, LIMITS, MODEL, STATE, STATUS, TEXT } from './constants.js?v=61';
-import { timeline } from './grounding.js?v=61';
-import { splitReasoning } from './formatting.js?v=61';
+import { PYTORCH_TALK, SITE_TOPICS, CAREER_OVERVIEW, COMMAND, EVENT, GREETING, LIMITS, MODEL, STATE, STATUS, TEXT } from './constants.js?v=91';
+import { timeline } from './grounding.js?v=91';
+import { splitReasoning } from './formatting.js?v=91';
 
 export function createChat(view, createWorker) {
   let state, worker, queued, pending;
@@ -47,7 +47,10 @@ export function createChat(view, createWorker) {
         pending.answer += value;
         view.reply(pending.answer, MODEL.reasoning.enabled);
         break;
-      case EVENT.DONE:
+      case EVENT.DONE: {
+        const { finishReason, generation } = value ?? {};
+        console.info("WebLLM generation settings", JSON.stringify(generation));
+        console.info("WebLLM finish_reason", finishReason ?? "unknown");
         if (pending.answer) {
           const finalAnswer = splitReasoning(pending.answer, MODEL.reasoning.enabled).answer;
           if (finalAnswer) remember(pending.content, finalAnswer);
@@ -57,7 +60,9 @@ export function createChat(view, createWorker) {
           view.reply(state === STATE.STOPPING ? TEXT.stopped : TEXT.empty);
         }
         pending = null;
-        update(STATE.READY);
+        update(STATE.READY, finishReason === "length" ? TEXT.lengthReached : STATUS[STATE.READY]);
+        break;
+      }
     }
   }
 
@@ -113,7 +118,7 @@ export function createChat(view, createWorker) {
     preload: () => start(),
     suggest(question) {
       view.fill(question);
-      if (state === STATE.READY || CAREER_OVERVIEW.test(question)) ask();
+      ask();
     },
     submit() {
       if (state !== STATE.WRITING) return ask();

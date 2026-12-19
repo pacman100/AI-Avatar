@@ -1,6 +1,6 @@
-import { LIMITS, MODEL } from './constants.js?v=61';
-import { generationContext } from './grounding.js?v=61';
-import loadProfile from './context.js?v=61';
+import { LIMITS, MODEL } from './constants.js?v=91';
+import { generationContext } from './grounding.js?v=91';
+import loadProfile from './context.js?v=91';
 
 export async function loadModel(onProgress) {
   const adapter = await navigator.gpu?.requestAdapter();
@@ -18,18 +18,22 @@ export async function loadModel(onProgress) {
       void engine.interruptGenerate();
     },
     async generate(messages, onToken) {
-      const { turns, career } = generationContext(profile, messages);
-      const generation = MODEL.generation;
+      const { turns } = generationContext(profile, messages);
+      const generation = { ...MODEL.generation };
       const completion = await engine.chat.completions.create({
         messages: turns,
         stream: true,
         ...generation,
-        extra_body: { enable_thinking: !MODEL.reasoning.enabled },
+        extra_body: { enable_thinking: MODEL.reasoning.enabled },
       });
+      let finishReason = null;
       for await (const chunk of completion) {
-        const content = chunk.choices[0]?.delta?.content;
+        const choice = chunk.choices[0];
+        if (choice?.finish_reason != null) finishReason = choice.finish_reason;
+        const content = choice?.delta?.content;
         if (typeof content === 'string' && content) onToken(content);
       }
+      return { finishReason, generation };
     },
   };
 }

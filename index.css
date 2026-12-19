@@ -95,7 +95,16 @@ a:hover {color:var(--accent)}
 .embedded #ideas {margin:18px 0}
 .embedded #ideas button {padding:10px 15px}
 .embedded .media button {width:46%}
-.embedded.night {
+.embedded #theme,body:not(.night) #theme svg:last-child,.night #theme svg:first-child {display:none}
+#theme {margin-left:auto;margin-right:8px;padding:9px}
+@media(max-width:380px) {
+  header strong {font-size:16px;gap:4px}
+  #reset {padding-inline:9px}
+}
+.night footer,.night #intro p,.night textarea::placeholder {color:#c6beb2}
+.night h1 em {color:#ff986e}
+.night {
+  --muted:#c6beb2;
   color-scheme:dark;
   --ink:#f7f2e7;
   --line:#524b42;
@@ -165,4 +174,72 @@ a:hover {color:var(--accent)}
 .assistant blockquote {
   margin:8px 0; padding:8px 12px; border-left:3px solid var(--accent);
   color:var(--muted)
+}
+
+/* Generated reply typography and responsive tables. */
+.assistant :is(h1,h2,h3,h4,h5,h6) {
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 1.15em 0 .35em;
+}
+.assistant :is(h1,h2,h3,h4,h5,h6):first-child { margin-top: 0 }
+.assistant h1 { font-size: 1.32em }
+.assistant h2 { font-size: 1.18em }
+.assistant h3 { font-size: 1.06em }
+.assistant :is(h4,h5,h6) { font-size: 1em }
+.assistant :is(h1,h2,h3,h4,h5,h6) + :is(p,ul,ol) { margin-top: 0 }
+.night .assistant :is(h1,h2,h3,h4,h5,h6) { color: #ffad88 }
+.assistant li + li { margin-top: .28em }
+.assistant hr {
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: .23;
+  margin: 1.05em 0;
+}
+.assistant .reply-table-scroll {
+  max-width: 100%;
+  margin: .85em 0;
+  overflow-x: auto;
+}
+.assistant .reply-table-scroll:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.assistant .reply-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  color: inherit;
+  font-size: .94em;
+  line-height: 1.45;
+}
+.assistant .reply-table-scroll :is(th,td) {
+  border: 1px solid rgba(127,127,127,.4);
+  padding: .48em .7em;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.assistant .reply-table-scroll th {
+  font-weight: 700;
+  background: rgba(127,127,127,.12);
+}
+.assistant .reply-table-scroll tbody tr:nth-child(even) {
+  background: rgba(127,127,127,.06);
+}
+.assistant .reply-table-scroll [data-align="right"] { text-align: right }
+.assistant .reply-table-scroll [data-align="center"] { text-align: center }
+
+/* Keep wide, prose-heavy tables readable inside a narrow reply. */
+.assistant .reply-table-scroll table { table-layout: auto }
+.assistant .reply-table-scroll table:has(thead th:nth-child(4)) tr > :is(th,td) {
+  min-width: 8rem;
+  padding: .5rem .65rem;
+  vertical-align: top;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.assistant .reply-table-scroll table:has(thead th:nth-child(4)) tr > :last-child {
+  min-width: 20rem;
+  overflow-wrap: anywhere;
 }

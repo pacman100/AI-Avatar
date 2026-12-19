@@ -1,6 +1,7 @@
 // Build only known elements. Model output and user-supplied strings never become HTML.
 function inline(parent, text) {
   for (const part of text.split(/(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`]+`|\$[^\s$][^$]*\$)/g)) {
+    if (!part) continue;
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       const bold = document.createElement('strong');
       bold.textContent = part.slice(2, -2);
@@ -88,58 +89,194 @@ export function splitReasoning(text, thinking = false) {
     : { reasoning: '', answer: cleaned, complete: false };
 }
 
+// Split table cells without treating escaped pipes or pipes in code spans as delimiters.
+function tableCells(line) {
+  let text = line.trim();
+  // Some model replies escape only the leading table marker.
+  if (text.startsWith('\\|')) text = text.slice(1);
+  const cells = [];
+  let cell = '', fences = 0, separators = 0, trailing = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '\\' && text[i + 1] === '|' && !fences) {
+      cell += '|';
+      i++;
+    } else if (ch === String.fromCharCode(96)) {
+      let end = i + 1;
+      while (text[end] === ch) end++;
+      const run = end - i;
+      if (!fences) fences = run;
+      else if (fences === run) fences = 0;
+      cell += text.slice(i, end);
+      i = end - 1;
+    } else if (ch === '|' && !fences) {
+      separators++;
+      if (i > 0) cells.push(cell.trim());
+      trailing = i === text.length - 1;
+      cell = '';
+    } else cell += ch;
+  }
+  if (!separators) return null;
+  if (!trailing) cells.push(cell.trim());
+  return cells.length ? cells : null;
+}
+
+function nextNonblank(lines, index) {
+  while (index < lines.length && !lines[index].trim()) index++;
+  return index;
+}
+
+function renderTable(fragment, lines, start) {
+  const labels = tableCells(lines[start]);
+  if (!labels) return null;
+
+  // Be forgiving about extra blank lines only for rows with leading markers.
+  const marked = /^\s*\\?\|/.test(lines[start]);
+  const separatorIndex = marked ? nextNonblank(lines, start + 1) : start + 1;
+  // Accept harmless extra spaces and repeated alignment colons from model output.
+  const separator = tableCells(lines[separatorIndex] ?? '')?.map(cell =>
+    cell.replace(/\s/g, '').replace(/^:+/, ':').replace(/:+$/, ':'));
+  if (!separator || separator.length !== labels.length ||
+      !separator.every(cell => /^:?-{3,}:?$/.test(cell))) return null;
+
+  const align = separator.map(cell => cell.endsWith(':')
+    ? cell.startsWith(':') ? 'center' : 'right'
+    : 'left');
+  const wrapper = document.createElement('div');
+  wrapper.className = 'reply-table-scroll';
+  wrapper.setAttribute('role', 'region');
+  wrapper.setAttribute('aria-label', 'Response table');
+  wrapper.tabIndex = 0;
+  const table = document.createElement('table');
+  const head = document.createElement('thead');
+  const body = document.createElement('tbody');
+
+  function addRow(section, values, header = false) {
+    const row = document.createElement('tr');
+    for (let col = 0; col < labels.length; col++) {
+      const cell = document.createElement(header ? 'th' : 'td');
+      if (header) cell.setAttribute('scope', 'col');
+      cell.setAttribute('data-align', align[col]);
+      const parts = (values[col] ?? '').split(/(<br\s*\/?>|\x60[^\x60]*\x60)/gi);
+      for (const part of parts) {
+        if (/^<br\s*\/?>$/i.test(part)) cell.append(document.createElement('br'));
+        else inline(cell, part);
+      }
+      row.append(cell);
+    }
+    section.append(row);
+  }
+
+  addRow(head, labels, true);
+  let end = separatorIndex + 1;
+  while (end < lines.length) {
+    const index = marked ? nextNonblank(lines, end) : end;
+    if (index >= lines.length || (index !== end && !/^\s*\\?\|/.test(lines[index]))) break;
+    const values = tableCells(lines[index]);
+    if (!values || (!/^\s*\\?\|/.test(lines[index]) && values.length !== labels.length)) break;
+    addRow(body, values);
+    end = index + 1;
+  }
+  table.append(head, body);
+  wrapper.append(table);
+  fragment.append(wrapper);
+  return end;
+}
+
 function renderBlocks(fragment, text) {
-  let list, code, fence;
-  let lines = [];
-  for (const line of text.split(/\r?\n/)) {
+  const lines = text.split(/\r?\n/);
+  let list = null;
+  let code = null;
+  let fence = '';
+  let codeLines = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     if (code) {
-      if (line.trim() === fence) {
-        code.textContent = lines.join('\n');
+      const candidate = line.trim();
+      if (candidate.length >= fence.length && [...candidate].every(ch => ch === fence[0])) {
+        code.textContent = codeLines.join('\n');
         code = null;
-        lines = [];
-      } else lines.push(line);
+        codeLines = [];
+      } else codeLines.push(line);
       continue;
     }
-    const opening = line.match(/^\s*(```|~~~)\s*([\w+#.-]*)\s*$/);
+
+    const opening = line.match(/^\s*([\x60]{3,}|~{3,})\s*([\w+#.-]*)\s*$/);
     if (opening) {
       list = null;
       fence = opening[1];
       const pre = document.createElement('pre');
       code = document.createElement('code');
-      if (opening[2]) pre.setAttribute('data-language', opening[2]);
+      if (opening[2]) code.setAttribute('data-language', opening[2]);
       pre.append(code);
       fragment.append(pre);
       continue;
     }
+
+    if (!line.trim()) {
+      list = null;
+      continue;
+    }
+
+    const heading = line.match(/^\s{0,3}(#{1,6})(?:[ \t]+(.*)|[ \t]*)$/);
+    if (heading) {
+      list = null;
+      const title = (heading[2] ?? '').replace(/[ \t]+#+[ \t]*$/, '').trim();
+      if (title && !/^#+$/.test(title)) {
+        const element = document.createElement('h' + heading[1].length);
+        inline(element, title);
+        fragment.append(element);
+      }
+      continue;
+    }
+
+    if (/^\s{0,3}\\?(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$/.test(line)) {
+      list = null;
+      fragment.append(document.createElement('hr'));
+      continue;
+    }
+
     const item = line.match(/^\s*([-*+•]|\d+[.)])\s+(.+)/);
     if (item) {
       const tag = /^\d/.test(item[1]) ? 'ol' : 'ul';
       if (list?.localName !== tag) {
         list = document.createElement(tag);
+        if (tag === 'ol' && Number.parseInt(item[1], 10) !== 1) {
+          list.setAttribute('start', String(Number.parseInt(item[1], 10)));
+        }
         fragment.append(list);
       }
       const li = document.createElement('li');
       inline(li, item[2]);
       list.append(li);
-    } else {
-      const quote = line.match(/^\s*>\s?(.*)$/);
-      if (quote) {
-        list = null;
-        const blockquote = document.createElement('blockquote');
-        inline(blockquote, quote[1]);
-        fragment.append(blockquote);
-      } else if (line.trim()) {
-        list = null;
-        const heading = /^#{1,6}\s+/.test(line);
-        const block = document.createElement(heading ? 'h3' : 'p');
-        inline(block, line.replace(/^#{1,6}\s+/, ''));
-        fragment.append(block);
-      }
+      continue;
     }
+
+    list = null;
+    const quote = line.match(/^\s*>\s?(.*)$/);
+    if (quote) {
+      const blockquote = document.createElement('blockquote');
+      inline(blockquote, quote[1]);
+      fragment.append(blockquote);
+      continue;
+    }
+
+    const tableEnd = renderTable(fragment, lines, i);
+    if (tableEnd !== null) {
+      i = tableEnd - 1;
+      continue;
+    }
+
+    const paragraph = document.createElement('p');
+    inline(paragraph, line);
+    fragment.append(paragraph);
   }
+
   // The closing fence may still be streaming.
-  if (code) code.textContent = lines.join('\n');
+  if (code) code.textContent = codeLines.join('\n');
 }
+
 
 export function renderAnswer(target, text, { thinking = false } = {}) {
   const fragment = document.createDocumentFragment();

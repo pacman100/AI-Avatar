@@ -1,6 +1,6 @@
-import { CAREER_PHOTOS, attachMedia, imageCarousel, selectMedia } from './media.js?v=61';
-import { renderAnswer } from './formatting.js?v=61';
-import { LIMITS, MODEL, QUESTIONS, STATE, TEXT } from './constants.js?v=61';
+import { CAREER_PHOTOS, attachMedia, imageCarousel, selectMedia } from './media.js?v=91';
+import { renderAnswer } from './formatting.js?v=91';
+import { LIMITS, MODEL, QUESTIONS, STATE, TEXT } from './constants.js?v=91';
 
 const $ = selector => document.querySelector(selector);
 const input = $('textarea');

@@ -1,4 +1,4 @@
-import { PYTORCH_TALK } from './constants.js?v=61';
+import { PYTORCH_TALK } from './constants.js?v=91';
 
 // Only curated local files may be displayed, never URLs from a model response.
 export const CAREER_PHOTOS = ['area83', 'skills', 'peftTalk', 'talk', 'poster', 'offsite', 'kdd', 'microsoft'];

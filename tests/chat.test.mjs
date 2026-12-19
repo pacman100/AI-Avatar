@@ -13,7 +13,7 @@ function setup() {
   const view = {
     draft() { return this.input; },
     fill(text) { this.input = text; },
-    update(state) { this.state = state; },
+    update(state, message) { this.state = state; this.message = message; },
     exchange(question, answer) { this.input = ''; this.answer = answer; },
     reply(answer, thinking = false) { this.answer = thinking ? splitReasoning(answer, true).answer : answer; },
     undo(question) { this.input = question; },
@@ -124,4 +124,31 @@ test('unsupported career requests show the verified timeline', () => {
   emit(EVENT.UNSUPPORTED);
   assert.equal(view.answer, TEXT.careerUnavailable);
   assert.match(view.roles, /Hugging Face/);
+});
+
+test('all FAQ suggestions submit immediately even before model loading', () => {
+  for (const question of ['Tell me about your career.', 'What have you contributed to open source?', 'What do you enjoy outside of work?']) {
+    const { chat, sent, emit } = setup();
+    chat.suggest(question);
+    assert.equal(sent[0].type, COMMAND.LOAD);
+    emit(EVENT.READY);
+    assert.equal(sent[1].type, COMMAND.ASK);
+    assert.deepEqual(sent[1].messages, [{ role: 'user', content: question }]);
+  }
+});
+
+test('length-limited model replies retain the output and explain why generation stopped', () => {
+  const { chat, view, emit } = setup();
+  chat.suggest('Tell me about your career.');
+  emit(EVENT.READY);
+  emit(EVENT.TOKEN, 'Partial answer');
+  emit(EVENT.DONE, { finishReason: 'length', generation: {} });
+  assert.equal(view.answer, 'Partial answer');
+  assert.equal(view.state, STATE.READY);
+  assert.equal(view.message, TEXT.lengthReached);
+  chat.suggest('What about Hugging Face?');
+  emit(EVENT.TOKEN, 'Complete answer');
+  emit(EVENT.DONE, { finishReason: 'stop', generation: {} });
+  assert.equal(view.answer, 'Complete answer');
+  assert.notEqual(view.message, TEXT.lengthReached);
 });
