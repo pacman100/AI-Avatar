@@ -3,32 +3,32 @@
 ## Eternal | Applied Scientist III
 September 2026 to present | Full-time, on-site in Bengaluru, Karnataka, India
 
-- I curate training data, run supervised fine-tuning and design evaluation benchmarks using frontier open-weight models ranging from hundreds of billions to trillions of parameters.
-- I lead a team of three. Recently, I’ve focused on agentic AI, particularly multi-agent systems and recursive self-improvement (RSI) of the agent harness.
-- I lead literature reviews, system design and planning for new agent capabilities and benchmarks to evaluate them.
-- Separately, I work on decision models, parallel constrained decoding and semantic routers that take task complexity into account.
+- Data Curation, Supervised Fine-tuning and Evaluation Benchmarking leveraging Frontier Open Weights Models with Hundreds of Billions to Trillions of parameters.
+- Agentic AI, Recursive Self Improvement of Agent Harness, Multi Agent Systems, Decision Models and Long Context Handling.
+- Leading a dedicated team of 3.
 
 ## Amazon Development Centre India | Applied Scientist II, Core Search
 May 2024 to August 2026 | Bengaluru, India | Senior-level scope
 
-- I developed MulTE (Multi-Task Embeddings for Search Relevance using Small Language Models). I fine-tuned Qwen3 0.6B and 1.7B to handle relevance and purchase prediction in a single global model. Relevance ROC-AUC improved by 288 basis points and purchase recall by 700 basis points.
-- I created FAST (Fast, Adaptable, Scalable Training). We trained on about 2.15 trillion tokens with 300+ A100 GPUs across 40 machines, reaching 92.63% GPU utilization over roughly 353 hours of uninterrupted training.
-- I designed a RoBERTa semantic router that classifies query complexity so only selected queries invoke an LLM. It reduced the unexpected result rate by 245 basis points and had a multimillion-dollar revenue impact.
-- I built A* (ASTAR, Amazon Search Ticket Auto-Resolution), an AI agent that resolved over 800 seller tickets about missing search results and saved about 350 hours of on-call work. A* is a separate project from the RoBERTa query router. The A* workflow loads Markdown instructions and uses Claude Sonnet 4 via Bedrock with MCP tools, stopping on completion or at 100 iterations.
-- I used R3D to fine-tune a Qwen3 2B vision-language model to classify query-product matches as expected or unexpected. It achieved 0.9593 ROC-AUC and 78.6% F1. The model improved on previous models by 164 basis points.
-- I optimized vLLM on AWS G5 instances to produce 48 million annotations per day with that model. Replacing frontier-model labeling cut turnaround from weeks or months to days and saved tens to hundreds of thousands of dollars in recurring costs.
-- For Qwen3 0.6B models, I achieved 8 ms P95 latency at 1,400 TPS and 80% GPU utilization using torch.compile, FlashAttention, static caching and NVIDIA Triton Inference Server.
-- Using frontier LLMs for synthetic annotation increased the number of highly rated, relevant products near the top of results for “best” queries by 9%.
-- I mentored three Applied Scientist interns. One received a pre-placement offer.
+- Developed MulTE, fine-tuning Qwen3-0.6B/1.7B for search relevance and purchase prediction, improving ROC-AUC by 288 bps and Purchase Recall by 700 bps.
+- Built FAST training framework, scaling SLM training to 2.15T tokens across 300+ A100 GPUs, achieving 92.6% GPU utilization and 353+ hours of uninterrupted training.
+- Published R3D (Reasoning for Search Relevance via RL and Distillation), accepted at EMNLP 2025 Industry Track and Amazon ML Conference 2025.
+- Architected a RoBERTa-based Semantic Router for query complexity classification, reducing Unexpected Result Rate by 245 bps and driving multi-million-dollar business impact.
+- Built A* (Amazon Search Ticket Auto-Resolution), automating 800+ seller support tickets and saving 350+ hours of on-call effort.
+- Productionized Qwen3-0.6B inference at 8 ms P95 and 1,400 TPS, leveraging Torch Compile, FlashAttention, Static Caching, and NVIDIA Triton.
+- Fine-tuned a Qwen3-2B VLM using R3D for query-product relevance, improving performance by 164 bps over previous models.
+- Scaled Qwen3-2B VLM annotation to 48M samples/day using optimized vLLM on AWS G5, replacing frontier-model labeling and saving $10Ks–$100Ks recurring costs.
+- Leveraged LLMs and synthetic data generation to optimize search relevance, increasing exposure of highly rated, relevant products by 9% for best-intent queries.
+- Mentored 3 Applied Scientist interns, contributing to 1 full-time return offer (PPO).
 
 ## Hugging Face | ML Engineer, Open Source
 April 2022 to May 2024 | Remote, U.S.
 
-I created and contributed to PEFT (Parameter-Efficient Fine-Tuning) to make large-model fine-tuning accessible on consumer hardware. As a core contributor to Accelerate and the Transformers Trainer API, I integrated DeepSpeed and PyTorch Fully Sharded Data Parallel (FSDP). I wrote about these tools, QLoRA, personal coding assistants and combining FSDP with QLoRA.
-
-Adoption figures from June 2026:
-- PEFT had about 10.6 million monthly pip installs, 21,200+ stars, about 324 contributors, 36,000+ dependents, 252,000+ fine-tuned models on the Hub and roughly 1,100 paper citations.
-- Accelerate had 24 million+ monthly pip installs, 9,700+ stars, 400+ contributors and 111,000+ dependents.
+- Creator and core contributor to open-source PEFT, democratizing parameter-efficient LLM fine-tuning on consumer hardware; 10.6M monthly installs, 21.2K+ GitHub stars, 324 contributors, 36K+ dependents, 252K+ fine-tuned Hub models, and 1,100+ citations.
+- Core contributor to Hugging Face Accelerate and Transformers Trainer, integrating DeepSpeed and PyTorch FSDP for scalable distributed training; Accelerate has 24M+ monthly installs, 9.7K+ stars, and 111K+ dependents.
+- Invited speaker at NeurIPS 2023 LLM Efficiency Challenge and PyTorch Conference 2023, presenting PEFT.
+- Co-authored "SantaCoder: Don't Reach for the Stars!", published at the DL4C Workshop (ICLR 2023).
+- Authored technical blogs on LLM fine-tuning, covering DeepSpeed, FSDP, PEFT, QLoRA, and Personal Copilot.
 
 ## Amazon Development Centre India | Applied Scientist II
 March 2022 to April 2022 | Bengaluru, India

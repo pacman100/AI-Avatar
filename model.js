@@ -19,7 +19,7 @@ export async function loadModel(onProgress) {
     },
     async generate(messages, onToken) {
       const { turns, career } = generationContext(profile, messages);
-      const generation = career ? MODEL.careerGeneration : MODEL.generation;
+      const generation = MODEL.generation;
       const completion = await engine.chat.completions.create({
         messages: turns,
         stream: true,

@@ -11,11 +11,7 @@ Ankith M S and I co-authored “R3D - Reasoning for Search Relevance using Reinf
 - At the NeurIPS 2023 Large Language Model Efficiency Challenge, I spoke about making fine-tuning simple, efficient and extensible with PEFT.
 
 ### PyTorch Conference 2023
-Younes Belkada and I presented “Training a LLaMA in your Backyard: Fine-tuning Very Large Models on Consumer Hardware” for Hugging Face. The PyTorch Foundation recording runs 22 minutes and 27 seconds.
-
-We used LLaMA 7B to explain why training needs more memory than loading model weights alone. We compared full fine-tuning with LoRA, which freezes the base weights and trains small low-rank adapters. QLoRA also stores the frozen base weights in 4 bits. We showed how to add and save adapters using Hugging Face Transformers and PEFT, making fine-tuning practical on a consumer GPU or in Google Colab.
-
-Examples included preference tuning, writing short ads with Llama 2 Chat, adapting Code Llama to the PEFT codebase and generating descriptions of Pokémon cards with a vision-language model. My conference poster also covered PEFT and quantization.
+Presented “Training a LLaMA in your Backyard: Fine-tuning Very Large Models on Consumer Hardware” for Hugging Face.
 
 ## Earlier papers
 1. **HISS: A Novel Hybrid Inference Architecture in Embedding Based Product Sourcing using Knowledge Distillation**
